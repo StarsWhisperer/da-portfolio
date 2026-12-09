@@ -172,8 +172,8 @@ project = st.sidebar.radio("选择项目", ["电商用户行为分析", "在线�
 st.sidebar.markdown("---")
 st.sidebar.markdown(
     "**数据说明**\n\n"
-    "- 未放置真实数据时，使用内置样例数据演示完整分析流程\n"
-    "- 将 `UserBehavior.csv` / `online_retail_II.xlsx` 放入 `data/` 即自动切换真实数据\n"
+    "- 淘宝行为数据：天池 UserBehavior 采样子集（约 150 万行）\n"
+    "- 零售交易数据：UCI Online Retail II 完整数据\n"
     "- 代码：[GitHub 仓库](https://github.com/StarsWhisperer/da-portfolio)"
 )
 
