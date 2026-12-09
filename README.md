@@ -9,7 +9,7 @@
 
 ## 在线演示
 
-> Streamlit Community Cloud 部署后替换为实际链接：`https://<app-name>.streamlit.app`
+**Streamlit 在线看板**：<https://da-portfolio-6klbhyzzekd5kb2lz5py3.streamlit.app>
 
 代码仓库：<https://github.com/StarsWhisperer/da-portfolio>
 
