@@ -148,11 +148,11 @@ def render_retail():
         st.plotly_chart(fig, width="stretch")
 
     st.subheader("销售额预测（SARIMA）")
-    out, rmse = retail.forecast(df)
+    out, rmse, mape = retail.forecast(df)
     if out is None:
         st.info("数据不足 18 个月或拟合失败，暂不展示预测结果。")
     else:
-        st.caption(f"回测 RMSE = {rmse:,.0f}")
+        st.caption(f"回测 RMSE = £{rmse:,.0f}　MAPE = {mape:.1f}%")
         fig = go.Figure()
         fig.add_scatter(x=m.index, y=m.values, name="历史", line=dict(color="#1F4E79"))
         fig.add_scatter(x=out["月份"], y=out["真实"], name="真实（测试段）",
