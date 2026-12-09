@@ -56,8 +56,8 @@ def render_taobao():
     )
 
     f = taobao.funnel(df)
-    buy_rate = f.loc[f["环节"] == "购买", "相对浏览转化率"].iloc[0]
-    cart_rate = f.loc[f["环节"] == "加购", "相对浏览转化率"].iloc[0]
+    buy_rate = f.loc[f["环节"] == "购买", "行为级转化率"].iloc[0]
+    cart_rate = f.loc[f["环节"] == "加购", "行为级转化率"].iloc[0]
 
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("行为记录", f"{len(df):,}")

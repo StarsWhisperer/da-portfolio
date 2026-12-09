@@ -29,20 +29,29 @@ def clean(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
 
 
 def funnel(df: pd.DataFrame) -> pd.DataFrame:
-    """按去重用户数计算行为漏斗"""
+    """行为漏斗：同时给出 UV 数（用户数）与行为数，并计算两种转化率"""
     u = df.groupby("behavior", observed=True)["user_id"].nunique()
-    pv = int(u.get("pv", 0))
-    cart = int(u.get("cart", 0))
-    buy = int(u.get("buy", 0))
-    fav = int(u.get("fav", 0))
+    c = df.groupby("behavior", observed=True).size()
+    pv_uv = int(u.get("pv", 0))
+    pv_cnt = int(c.get("pv", 0))
+    buy_cnt = int(c.get("buy", 0))
+    stages = ["浏览", "收藏", "加购", "购买"]
+    keys = ["pv", "fav", "cart", "buy"]
     return pd.DataFrame({
-        "环节": ["浏览", "收藏", "加购", "购买"],
-        "用户数": [pv, fav, cart, buy],
-        "相对浏览转化率": [
-            1.0 if pv else 0,
-            fav / pv if pv else 0,
-            cart / pv if pv else 0,
-            buy / pv if pv else 0,
+        "环节": stages,
+        "用户数": [int(u.get(k, 0)) for k in keys],
+        "行为数": [int(c.get(k, 0)) for k in keys],
+        "相对浏览转化率": [                          # UV 级：用户数 / 浏览用户数
+            1.0 if pv_uv else 0,
+            u.get("fav", 0) / pv_uv if pv_uv else 0,
+            u.get("cart", 0) / pv_uv if pv_uv else 0,
+            u.get("buy", 0) / pv_uv if pv_uv else 0,
+        ],
+        "行为级转化率": [                           # 行为级：行为数 / 浏览行为数
+            1.0 if pv_cnt else 0,
+            c.get("fav", 0) / pv_cnt if pv_cnt else 0,
+            c.get("cart", 0) / pv_cnt if pv_cnt else 0,
+            buy_cnt / pv_cnt if pv_cnt else 0,
         ],
     })
 
