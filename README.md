@@ -9,7 +9,7 @@
 
 ## 在线演示
 
-**Streamlit 在线看板**：<https://da-portfolio-6klbhyzzekd5kb2lz5py3.streamlit.app>
+**Streamlit 在线看板**：<https://da-portfolio-buysslxxevj9vm2f8tr8gj.streamlit.app>
 
 代码仓库：<https://github.com/StarsWhisperer/da-portfolio>
 
