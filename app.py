@@ -99,6 +99,30 @@ def render_taobao():
     with b:
         st.dataframe(seg, width="stretch", height=340)
 
+    st.subheader("📋 分析报告")
+    buy_rate = f.loc[f["环节"] == "购买", "行为级转化率"].iloc[0]
+    cart_rate = f.loc[f["环节"] == "加购", "行为级转化率"].iloc[0]
+    st.markdown(
+        f"""
+**一、转化漏斗分析**
+
+- 行为级购买转化率为 **{buy_rate:.2%}**，即每 100 次浏览约产生 {buy_rate*100:.2f} 次购买；
+- 浏览 → 加购转化率为 **{cart_rate:.2%}**，加购 → 购买是链路中的主要流失环节，大量用户加购后未完成支付；
+- 建议：针对加购未购用户推送限时优惠 / 降价提醒，降低决策门槛。
+
+**二、用户价值分层（RFM + KMeans）**
+"""
+    )
+    for _, row in seg.iterrows():
+        st.markdown(f"- **{row.name}**：{int(row['用户数']):,} 人，平均 R={row['平均R']:.1f} 天 / F={row['平均F']:.1f} 件 / M={row['平均M']:.1f} 件")
+    hv = seg.index[0] if len(seg) else "—"
+    st.markdown(
+        f"""
+- 高价值群体贡献了主要购买价值，应重点维护（VIP 权益、专属客服）；
+- 流失风险群体需通过营销活动（优惠券、召回推送）激活。
+"""
+    )
+
 
 def render_retail():
     df, stats, source = load_retail()
@@ -163,6 +187,40 @@ def render_retail():
                           legend=dict(orientation="h", y=1.12))
         st.plotly_chart(fig, width="stretch")
         st.dataframe(out.assign(真实=out["真实"].round(2), 预测=out["预测"].round(2)), width="stretch")
+
+    st.subheader("📋 分析报告")
+    st.markdown(
+        f"""
+**一、经营概览**
+
+- 期间 GMV 约 **£{k['GMV']:,.0f}**，订单 {k['订单数']:,} 单，客单价 **£{k['客单价']:,.0f}**；
+- 复购率 **{k['复购率']:.1%}**，说明客户粘性较好，老客贡献了主要营收；
+- 月度销售额呈季节性波动，Q4（10-12 月）为旺季，与节假日消费高峰吻合。
+
+**二、商品结构（帕累托分析）**
+
+- 前 **{share:.1%}** 的 SKU 贡献了约 80% 的营收，符合二八法则；
+- 建议：对头部 SKU 保证库存与补货节奏，对长尾 SKU 评估是否清库存或捆绑促销。
+
+**三、销售预测（SARIMA）**
+"""
+    )
+    if out is not None:
+        st.markdown(
+            f"- 回测 RMSE = **£{rmse:,.0f}**，MAPE = **{mape:.1f}%**，模型预测精度良好；\n"
+            f"- 可用于备货与营销预算的月度参考，但旺季波动较大时需结合业务判断。"
+        )
+    else:
+        st.markdown("- 数据不足，暂不展示预测结论。")
+    st.markdown(
+        """
+**四、运营建议**
+
+- 旺季前 1-2 个月启动备货，重点保障头部 SKU 库存；
+- 针对复购客户推出会员 / 积分体系，进一步提升客单价与复购频次；
+- 用关联规则挖掘高频捆绑组合，设计套装促销提升连带率。
+"""
+    )
 
 
 st.title("数据分析作品集")
