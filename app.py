@@ -174,7 +174,7 @@ st.sidebar.markdown(
     "**数据说明**\n\n"
     "- 未放置真实数据时，使用内置样例数据演示完整分析流程\n"
     "- 将 `UserBehavior.csv` / `online_retail_II.xlsx` 放入 `data/` 即自动切换真实数据\n"
-    "- 代码：GitHub 仓库"
+    "- 代码：[GitHub 仓库](https://github.com/StarsWhisperer/da-portfolio)"
 )
 
 if project == "电商用户行为分析":

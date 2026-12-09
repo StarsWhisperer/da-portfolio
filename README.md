@@ -9,7 +9,9 @@
 
 ## 在线演示
 
-> 部署后替换为你的链接：`https://<你的应用名>.streamlit.app`
+> Streamlit Community Cloud 部署后替换为实际链接：`https://<app-name>.streamlit.app`
+
+代码仓库：<https://github.com/StarsWhisperer/da-portfolio>
 
 未放置真实数据时，应用使用内置样例数据（结构与真实数据一致），可直接在线体验完整分析流程。
 
