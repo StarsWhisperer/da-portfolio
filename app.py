@@ -24,7 +24,7 @@ def load_taobao():
     path = DATA / "UserBehavior.csv"
     if path.exists():
         df = taobao.load(str(path))
-        source = "真实数据（天池 UserBehavior）"
+        source = "真实数据（天池 UserBehavior，采样子集约 150 万行）"
     else:
         df = make_taobao()
         df["dt"] = pd.to_datetime(df["ts"], unit="s")
